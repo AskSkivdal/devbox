@@ -1,0 +1,28 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  
+  "model": "host/Qwen4-35B-A3B",
+  "permissions": "allow",
+
+  "providers": {
+    "host": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "name": "Host (local)",
+      "settings": {
+        "baseURL": "http://host.microsandbox.internal:1234/v1"
+      },
+      "models": {
+        "Qwen4-35B-A3B": {
+          "name": "Qwen4-35B-A3B",
+          "compatibility": { "reasoningField": "reasoning_content" },
+        "variants": [
+          { "id": "low",    "settings": { "reasoningEffort": "low" } },
+          { "id": "medium", "settings": { "reasoningEffort": "medium" } },
+          { "id": "high",   "settings": { "reasoningEffort": "high" } },
+          { "id": "xhigh",  "settings": { "reasoningEffort": "xhigh" } }
+        ]
+        }
+      }
+    }
+  }
+}

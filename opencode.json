@@ -15,12 +15,11 @@
         "Qwen4-35B-A3B": {
           "name": "Qwen4-35B-A3B",
           "compatibility": { "reasoningField": "reasoning_content" },
-        "variants": [
-          { "id": "low",    "settings": { "reasoningEffort": "low" } },
-          { "id": "medium", "settings": { "reasoningEffort": "medium" } },
-          { "id": "high",   "settings": { "reasoningEffort": "high" } },
-          { "id": "xhigh",  "settings": { "reasoningEffort": "xhigh" } }
-        ]
+          "variants": [
+            { "id": "low",    "settings": { "reasoningEffort": "low" } },
+            { "id": "high",   "settings": { "reasoningEffort": "high" } },
+            { "id": "xhigh",  "settings": { "reasoningEffort": "xhigh" } }
+          ]
         }
       }
     }

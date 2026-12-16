@@ -26,6 +26,9 @@ RUN true && \
     curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash && \
     curl -fsSL https://get.pnpm.io | env ENV="$HOME/.bashrc" SHELL="$(which bash)" bash -
 
+RUN ~/.cargo/bin/cargo install cargo-binstall
+RUN ~/.cargo/bin/cargo-binstall just cargo-audit
+
 RUN . $NVM_DIR/nvm.sh && nvm install 26
 
 # Frontend code

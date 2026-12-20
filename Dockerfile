@@ -3,18 +3,34 @@ FROM debian:trixie
 # Packages
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates \ 
+        curl 
+
+RUN install -m 0755 -d /etc/apt/keyrings
+RUN curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+RUN chmod a+r /etc/apt/keyrings/docker.asc
+
+RUN tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/debian
+Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+RUN apt-get update &&  apt-get install -y --no-install-recommends \
         gcc \
         libc6-dev \
         wget \
         nano \
         jq \
-        curl \
         git \
         kitty \
         chromium \
         libssl-dev \
         pkg-config \
-    && rm -rf /var/lib/apt/lists/*
+        docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras uidmap iproute2 slirp4netns fuse-overlayfs dbus-user-session
+
 
 
 RUN useradd -ms /bin/bash dev
@@ -41,6 +57,8 @@ RUN curl -fsSL https://opencode.ai/v2/install | bash
 COPY --chown=dev:dev opencode.json /home/dev/.config/opencode/opencode.json
 COPY --chown=dev:dev cli.json /home/dev/.config/opencode/
 COPY --chown=dev:dev GLOBAL_AGENTS.md /home/dev/.config/opencode/AGENTS.md
+COPY --chown=dev:dev daemon.json /home/dev/.config/docker/
+COPY --chown=dev:dev .opencode/skills /home/dev/.config/opencode/skills
 
 ENV PATH="/home/dev/.opencode/bin:$PATH"
 ENV OPENCODE_DISABLE_FREE_MODELS=1

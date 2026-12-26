@@ -1,19 +1,47 @@
 # Environment
-You are running in a microsandbox as the unpriviliged user dev.
+You are running in a microsandbox as the unprivileged user dev.
 
-You are running on debian:bookworm.
+You are running on debian:trixie.
 
 ## Installed as root
+ - gcc
+ - libc6-dev
  - wget
+ - nano
  - jq
- - curl
  - git
- - nodejs
+ - kitty
+ - chromium
+ - libssl-dev
+ - pkg-config
+ - build-essential
+ - xvfb
+ - x11-utils
+ - mesa-utils
+ - scrot
+ - xdotool
+ - mesa-vulkan-drivers
+ - libgl1-mesa-dri
+ - docker-ce
+ - docker-ce-cli
+ - containerd.io
+ - docker-buildx-plugin
+ - docker-compose-plugin
+ - docker-ce-rootless-extras
+ - uidmap
+ - iproute2
+ - slirp4netns
+ - fuse-overlayfs
+ - dbus-user-session
 
 ## Installed as user
  - rust
  - uv
  - pnpm
+ - nvm
+ - node26 (via nvm)
+ - cargo-binstall
+ - cargo-audit
 
 
 ## Visual debugging with Xvfb
@@ -41,3 +69,4 @@ DISPLAY=:99 scrot /workdir/screenshots/debug.png
 ```
 
 Inspect the PNG with the file-reading tool. Use `xdotool` with `DISPLAY=:99` for mouse movement, clicks, and keyboard input. The native folder picker may additionally require an XDG desktop portal.
+

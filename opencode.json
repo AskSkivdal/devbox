@@ -20,6 +20,9 @@
             { "id": "high",   "settings": { "reasoningEffort": "high" } },
             { "id": "xhigh",  "settings": { "reasoningEffort": "xhigh" } }
           ]
+        },
+        "Mistral-5-Nano-Preview MXFP4": {
+          "name": "Mistral-5-Nano-Preview MXFP4"
         }
       }
     }

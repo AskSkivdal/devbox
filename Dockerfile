@@ -29,6 +29,8 @@ RUN apt-get update &&  apt-get install -y --no-install-recommends \
         chromium \
         libssl-dev \
         pkg-config \
+        build-essential \
+        xvfb   x11-utils   scrot   xdotool   mesa-vulkan-drivers   libgl1-mesa-dri \
         docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras uidmap iproute2 slirp4netns fuse-overlayfs dbus-user-session
 
 

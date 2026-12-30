@@ -31,7 +31,24 @@ RUN apt-get update &&  apt-get install -y --no-install-recommends \
         pkg-config \
         build-essential \
         xvfb  mesa-utils x11-utils   scrot   xdotool   mesa-vulkan-drivers   libgl1-mesa-dri \
-        docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras uidmap iproute2 slirp4netns fuse-overlayfs dbus-user-session
+        docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras uidmap iproute2 slirp4netns fuse-overlayfs dbus-user-session \
+        libgstreamer1.0-dev \
+        libgstreamer-plugins-base1.0-dev \
+        libgstreamer-plugins-bad1.0-dev \
+        gstreamer1.0-plugins-base \
+        gstreamer1.0-plugins-good \
+        gstreamer1.0-plugins-bad \
+        gstreamer1.0-plugins-ugly \
+        gstreamer1.0-libav \
+        gstreamer1.0-tools \
+        gstreamer1.0-x \
+        gstreamer1.0-alsa \
+        gstreamer1.0-gl \
+        gstreamer1.0-gtk3 \
+        gstreamer1.0-qt5 \
+        gstreamer1.0-pulseaudio \
+        libheif-dev \
+        libclang-dev
 
 
 

@@ -33,6 +33,9 @@ You are running on debian:trixie.
  - slirp4netns
  - fuse-overlayfs
  - dbus-user-session
+ - gstreamer
+ - libheif-dev
+ - libclang-dev
 
 ## Installed as user
  - rust
